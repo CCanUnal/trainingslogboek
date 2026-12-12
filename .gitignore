@@ -1,0 +1,18 @@
+# gecompileerde bestanden of mappen waar we die terugvinden
+__pycache__/
+*.py[cod]
+*$py.class
+
+# de database zelf
+*.db
+*.sqlite3
+
+# instellingsbestanden
+settings.py
+
+# map met de gemaakte rapporten
+rapporten/
+
+# verborgen map van de virtuele omgeving
+.venv
+venv/
