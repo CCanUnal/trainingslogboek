@@ -1,4 +1,3 @@
-# Startpunt van de applicatie: python main.py
 from data_access.database import maak_tabellen
 
 
