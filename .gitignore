@@ -3,14 +3,14 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# de database zelf
+# de database
 *.db
 *.sqlite3
 
 # instellingsbestanden
 settings.py
 
-# map met de gemaakte rapporten
+# map: gemaakte rapporten
 rapporten/
 
 # verborgen map van de virtuele omgeving
