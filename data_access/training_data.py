@@ -43,3 +43,29 @@ def zoek_training(training_id):
     if row is None:
         return None
     return maak_training(row)
+
+
+def voeg_training_toe(training):
+    with sqlite3.connect(settings.DATABASE) as dbconnectie:
+        mijncursor = dbconnectie.cursor()
+        query = """
+            INSERT INTO trainingen (sport_id, datum, duur_minuten, afstand_km, opmerking)
+            VALUES (?, ?, ?, ?, ?)
+        """
+        parameters = (training.sport_id, training.datum, training.duur_minuten, training.afstand_km, training.opmerking)
+        mijncursor.execute(query, parameters)
+        dbconnectie.commit()
+        training.id = mijncursor.lastrowid
+
+
+def wijzig_training(training):
+    with sqlite3.connect(settings.DATABASE) as dbconnectie:
+        mijncursor = dbconnectie.cursor()
+        query = """
+            UPDATE trainingen
+            SET sport_id = ?, datum = ?, duur_minuten = ?, afstand_km = ?, opmerking = ?
+            WHERE id = ?
+        """
+        parameters = (training.sport_id, training.datum, training.duur_minuten, training.afstand_km, training.opmerking, training.id)
+        mijncursor.execute(query, parameters)
+        dbconnectie.commit()
