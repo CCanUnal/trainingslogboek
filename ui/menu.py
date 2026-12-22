@@ -3,6 +3,7 @@ from datetime import date, datetime
 from data_access import sport_data, training_data
 from domein.sport import Sport
 from domein.training import Training
+from services.rapport import maak_rapport
 
 
 def toon_menu():
@@ -15,6 +16,7 @@ def toon_menu():
     print("5. Sport wijzigen")
     print("6. Training toevoegen")
     print("7. Training wijzigen")
+    print("8. Rapport maken (CSV)")
     print("0. Stoppen")
 
 
@@ -138,6 +140,8 @@ def start():
             training_toevoegen()
         elif keuze == "7":
             training_wijzigen()
+        elif keuze == "8":
+            print(f"Rapport opgeslagen in {maak_rapport()}")
         elif keuze == "0":
             print("Tot de volgende training!")
             break
